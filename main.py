@@ -25,6 +25,10 @@ TEXT = (
 
 
 def main() -> None:
+    # Fail loudly instead of writing an entry the sealed scorer would
+    # refuse: 1 to 1,000 Unicode code points, not only white space.
+    if not 1 <= len(TEXT) <= 1000 or not TEXT.strip():
+        raise SystemExit("entry text fails the 1-1000 character gate")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
